@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Communication Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: blanchedalmond;
+        }
+        h1 {
+            text-align: center;
+            color: gray;
+        }
+        .quiz-container {
+            background: white;
+            padding: 20px;
+            max-width: 700px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        .question {
+            margin-bottom: 15px;
+        }
+        .question p {
+            font-weight: bold;
+        }
+        button {
+            background-color: green;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: green;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Communication Skills Quiz</h1>
+    <div class="quiz-container">
+        <form id="quizForm">
+            <div class="question">
+                <p>1. What is the main purpose of communication?</p>
+                <input type="radio" name="q1" value="a"> To exchange information<br>
+                <input type="radio" name="q1" value="b"> To confuse others<br>
+                <input type="radio" name="q1" value="c"> To waste time<br>
+            </div>
+
+            <div class="question">
+                <p>2. Which of these is NOT a form of communication?</p>
+                <input type="radio" name="q2" value="a"> Speaking<br>
+                <input type="radio" name="q2" value="b"> Listening<br>
+                <input type="radio" name="q2" value="c"> Sleeping<br>
+            </div>
+
+            <div class="question">
+                <p>3. What does “non-verbal communication” mean?</p>
+                <input type="radio" name="q3" value="a"> Communication using words<br>
+                <input type="radio" name="q3" value="b"> Communication without words<br>
+                <input type="radio" name="q3" value="c"> Writing letters<br>
+            </div>
+
+            <div class="question">
+                <p>4. Which of the following is an example of written communication?</p>
+                <input type="radio" name="q4" value="a"> Email<br>
+                <input type="radio" name="q4" value="b"> Phone call<br>
+                <input type="radio" name="q4" value="c"> Facial expression<br>
+            </div>
+
+            <div class="question">
+                <p>5. Active listening involves:</p>
+                <input type="radio" name="q5" value="a"> Ignoring the speaker<br>
+                <input type="radio" name="q5" value="b"> Paying full attention and responding<br>
+                <input type="radio" name="q5" value="c"> Talking over the speaker<br>
+            </div>
+
+            <div class="question">
+                <p>6. Which of these is a barrier to communication?</p>
+                <input type="radio" name="q6" value="a"> Noise<br>
+                <input type="radio" name="q6" value="b"> Clarity<br>
+                <input type="radio" name="q6" value="c"> Feedback<br>
+            </div>
+
+            <div class="question">
+                <p>7. Feedback in communication means:</p>
+                <input type="radio" name="q7" value="a"> Ignoring the message<br>
+                <input type="radio" name="q7" value="b"> Responding to the sender<br>
+                <input type="radio" name="q7" value="c"> Talking to yourself<br>
+            </div>
+
+            <div class="question">
+                <p>8. Which is an example of verbal communication?</p>
+                <input type="radio" name="q8" value="a"> A smile<br>
+                <input type="radio" name="q8" value="b"> Speaking in a meeting<br>
+                <input type="radio" name="q8" value="c"> Nodding<br>
+            </div>
+
+            <div class="question">
+                <p>9. Which skill is MOST important for effective communication?</p>
+                <input type="radio" name="q9" value="a"> Listening<br>
+                <input type="radio" name="q9" value="b"> Interrupting<br>
+                <input type="radio" name="q9" value="c"> Shouting<br>
+            </div>
+
+            <div class="question">
+                <p>10. In communication, the “sender” is:</p>
+                <input type="radio" name="q10" value="a"> The person receiving the message<br>
+                <input type="radio" name="q10" value="b"> The person giving the message<br>
+                <input type="radio" name="q10" value="c"> The person watching silently<br>
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        document.getElementById("quizForm").addEventListener("submit", function(event) {
+            event.preventDefault(); 
+
+            let correctAnswers = {
+                q1: "a",
+                q2: "c",
+                q3: "b",
+                q4: "a",
+                q5: "b",
+                q6: "a",
+                q7: "b",
+                q8: "b",
+                q9: "a",
+                q10: "b"
+            };
+
+            let score = 0;
+            let total = 10;
+
+            for (let i = 1; i <= total; i++) {
+                let qName = "q" + i;
+                let answer = document.querySelector(`input[name="${qName}"]:checked`);
+                if (answer && answer.value === correctAnswers[qName]) {
+                    score++;
+                }
+            }
+
+            document.getElementById("result").innerHTML = 
+                `You scored ${score} out of ${total}`;
+        });
+    </script>
+
+</body>
+</html>
